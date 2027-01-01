@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #fbf9f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4efe8;
+  --color-ink: #231b15;
+  --color-muted: #625348;
+  --color-accent: #7c4a27;
+  --color-accent-hover: #5f371c;
+  --color-success: #2e5a3c;
+  --color-line: #e5ddd2;
+
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    background-image: url("../assets/crumpled-paper.webp");
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--color-ink);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(124, 74, 39, 0.16);
+    color: var(--color-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Native accessible disclosure styling */
+details.engineering-details > summary {
+  list-style: none;
+}
+
+details.engineering-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.engineering-details[open] .disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.disclosure-chevron {
+  transition: transform 180ms ease;
+}
+
+details.engineering-details[open] .disclosure-body {
+  animation: disclosureFade 180ms ease-out;
+}
+
+@keyframes disclosureFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile drawer, tab panel and lightbox subtle transitions */
+.fade-in {
+  animation: subtleFade 180ms ease-out;
+}
+
+@keyframes subtleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
